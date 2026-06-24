@@ -1,0 +1,66 @@
+{
+  "skill_name": "blade-ui-builder",
+  "notes": "Test prompts for the blade-ui-builder skill. should_trigger covers varied phrasings of building/rebuilding UI in Razorpay Blade; should_trigger:false are near-misses that share keywords but need something else.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rebuild this Luma event page in Razorpay's Blade design system — light theme, components and tokens only, responsive and accessible. Here's the page HTML.",
+      "should_trigger": true,
+      "expected_output": "A Vite+React+TS project wrapped in BladeProvider with a data-driven EventPage component using only Blade components and tokens; build passes."
+    },
+    {
+      "id": 2,
+      "prompt": "we use @razorpay/blade at work. can you build me a settings screen with a form (name, email, notifications toggle) and a save button that shows a loading state?",
+      "should_trigger": true,
+      "expected_output": "Blade form built with TextInput/Switch/Button (isLoading), tokens for spacing/color, one primary action."
+    },
+    {
+      "id": 3,
+      "prompt": "Convert this Figma mockup of a pricing card into Blade. Three tiers, a highlighted middle plan, monthly/annual toggle.",
+      "should_trigger": true,
+      "expected_output": "Blade Card-based pricing layout, tokens only, accessible toggle, one obvious primary CTA per card."
+    },
+    {
+      "id": 4,
+      "prompt": "my blade build is failing — npm install throws ERESOLVE about react-native wanting react 19, and tsc complains minWidth={0} isn't assignable. help",
+      "should_trigger": true,
+      "expected_output": "Points to --legacy-peer-deps and minWidth=\"spacing.0\" from the gotchas reference; fixes the build."
+    },
+    {
+      "id": 5,
+      "prompt": "set up a new front-end project using razorpay blade with vite and typescript and wire up the theme provider for light mode",
+      "should_trigger": true,
+      "expected_output": "Scaffolds Vite+React+TS, BladeProvider with bladeTheme + colorScheme light, fonts.css import, install via legacy-peer-deps."
+    },
+    {
+      "id": 6,
+      "prompt": "recreate the Razorpay dashboard homepage hero section as a component — heading, subtext, two CTAs, and an illustration slot — make it match the blade.razorpay.com look",
+      "should_trigger": true,
+      "expected_output": "Blade Heading/Text/Button hero composed with tokens, reusable props, one primary CTA."
+    },
+    {
+      "id": 7,
+      "prompt": "How does Razorpay's Blade design system handle theming and white-labelling under the hood? I'm writing a blog post comparing design systems.",
+      "should_trigger": false,
+      "expected_output": "Conceptual explanation; no project to build, so the build skill isn't needed."
+    },
+    {
+      "id": 8,
+      "prompt": "Integrate the Razorpay payment gateway checkout into my React app — I need to create an order on the server and open the checkout modal.",
+      "should_trigger": false,
+      "expected_output": "Razorpay Checkout/payments SDK integration, not the Blade design-system UI skill."
+    },
+    {
+      "id": 9,
+      "prompt": "Build me a landing page with Tailwind and shadcn/ui — hero, features grid, pricing, footer.",
+      "should_trigger": false,
+      "expected_output": "A different design system (Tailwind/shadcn); this skill is Blade-specific."
+    },
+    {
+      "id": 10,
+      "prompt": "I have a knife/blade sharpening e-commerce site and want to redesign the product page UI. Make it clean and modern.",
+      "should_trigger": false,
+      "expected_output": "Generic UI work unrelated to Razorpay Blade despite the word 'blade'; no Blade design system implied."
+    }
+  ]
+}
